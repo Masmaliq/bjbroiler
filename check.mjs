@@ -23,7 +23,7 @@ try {
       for (const id of ["tentang", "kerja-sama", "kontak", "home"]) {
         if (width <= 1000) await page.click("#toggle");
         await page.click('nav a[href="#' + id + '"]');
-        assert.ok(page.url().endsWith("#" + id));
+        assert.equal(page.url(), "http://127.0.0.1:3001/");
         await page.locator("#" + id).waitFor();
         assert.ok(
           await page
@@ -32,8 +32,15 @@ try {
         );
       }
       await page.click(".hero .outline-btn");
-      assert.ok(page.url().endsWith("#kerja-sama"));
+      assert.equal(page.url(), "http://127.0.0.1:3001/");
+      assert.ok(
+        await page
+          .locator("#kerja-sama")
+          .evaluate((el) => el.getBoundingClientRect().top < innerHeight),
+      );
       await page.locator("footer .brand").click();
+      assert.equal(page.url(), "http://127.0.0.1:3001/");
+      assert.equal(await page.evaluate(() => scrollY), 0);
       await page.waitForFunction(() =>
         [...document.images].every((i) => i.naturalWidth > 0),
       );

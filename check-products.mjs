@@ -63,6 +63,17 @@ try {
   await page.click("#toggle");
   await page.click('nav a[href="/#home"]');
   await page.waitForSelector("#home");
+  await page.waitForURL(root + "/");
+  await page.click('#produk a[href="/products"]');
+  await page.waitForSelector("article h2");
+  await page.click("#toggle");
+  await page.click('nav a[href="/#kerja-sama"]');
+  await page.waitForURL(root + "/");
+  await page.waitForFunction(
+    () =>
+      document.getElementById("kerja-sama")?.getBoundingClientRect().top <
+      innerHeight,
+  );
   await page.click('#produk a[href="/products"]');
   await page.waitForSelector("article h2");
   await page.click("header .brand");

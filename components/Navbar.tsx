@@ -9,6 +9,7 @@ import {
   Phone,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import Brand from "./Brand";
 import { whatsapp } from "../config";
 import { WhatsAppIcon } from "./WhatsAppButton";
@@ -20,11 +21,16 @@ const links = [
   ["kontak", "Kontak", Phone],
 ] as const;
 export default function Navbar({ catalog = false }: { catalog?: boolean }) {
+  const router = useRouter();
   const [open, set] = useState(false),
     [active, select] = useState(catalog ? "produk" : "home");
   useEffect(() => {
-    if (catalog) return;
+    const pendingKey = "bjb:section";
+    let destination: string | null = null;
+    let frame = 0;
+
     function track() {
+      if (catalog) return;
       const id = links
         .filter(
           ([key]) =>
@@ -35,20 +41,111 @@ export default function Navbar({ catalog = false }: { catalog?: boolean }) {
       select(
         window.scrollY + innerHeight >=
           document.documentElement.scrollHeight - 2
-          ? location.hash === "#kerja-sama"
+          ? destination === "kerja-sama"
             ? "kerja-sama"
             : "kontak"
           : id || "home",
       );
     }
+
+    function scrollToSection(id: string) {
+      const target = document.getElementById(id);
+      if (!target) return;
+      destination = id;
+      // Preserve Next.js history state and any query parameters.
+      if (location.hash) {
+        history.replaceState(
+          history.state,
+          "",
+          location.pathname + location.search,
+        );
+      }
+      if (id === "home") window.scrollTo({ top: 0, behavior: "auto" });
+      else target.scrollIntoView({ block: "start", behavior: "auto" });
+      track();
+    }
+
+    function handleClick(event: MouseEvent) {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey ||
+        !(event.target instanceof Element)
+      )
+        return;
+      const anchor = event.target.closest<HTMLAnchorElement>("a[href]");
+      if (
+        !anchor ||
+        anchor.hasAttribute("download") ||
+        (anchor.target && anchor.target !== "_self")
+      )
+        return;
+      const url = new URL(anchor.href, location.href);
+      const id = url.hash.slice(1);
+      if (
+        url.origin !== location.origin ||
+        !id ||
+        !links.some(([key]) => key === id)
+      )
+        return;
+
+      if (url.pathname === location.pathname && document.getElementById(id)) {
+        event.preventDefault();
+        set(false);
+        scrollToSection(id);
+      } else if (url.pathname === "/") {
+        // Keep the anchor as a fallback for modified clicks or disabled JS.
+        // Normal navigation from the catalog opens a clean homepage URL.
+        try {
+          sessionStorage.setItem(pendingKey, id);
+        } catch {
+          return;
+        }
+        event.preventDefault();
+        set(false);
+        router.push("/", { scroll: false });
+      }
+    }
+
+    function restoreTarget() {
+      let id = location.hash.slice(1);
+      if (!catalog) {
+        try {
+          id ||= sessionStorage.getItem(pendingKey) || "";
+          sessionStorage.removeItem(pendingKey);
+        } catch {
+          // Existing fragment links still work if storage is disabled.
+        }
+      }
+      if (links.some(([key]) => key === id) && document.getElementById(id)) {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => scrollToSection(id));
+      }
+    }
+
+    function clearDestination() {
+      destination = null;
+    }
+
     track();
-    window.addEventListener("scroll", track);
-    window.addEventListener("hashchange", track);
+    restoreTarget();
+    document.addEventListener("click", handleClick, true);
+    window.addEventListener("scroll", track, { passive: true });
+    window.addEventListener("hashchange", restoreTarget);
+    window.addEventListener("wheel", clearDestination, { passive: true });
+    window.addEventListener("touchstart", clearDestination, { passive: true });
     return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("click", handleClick, true);
       window.removeEventListener("scroll", track);
-      window.removeEventListener("hashchange", track);
+      window.removeEventListener("hashchange", restoreTarget);
+      window.removeEventListener("wheel", clearDestination);
+      window.removeEventListener("touchstart", clearDestination);
     };
-  }, [catalog]);
+  }, [catalog, router]);
   return (
     <header
       onKeyDown={(e) => {
