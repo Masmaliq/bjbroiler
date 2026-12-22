@@ -3,7 +3,7 @@ export const company = {
   domain: "bjbroiler.com",
   phone: "6283850964919",
   display: "0838-5096-4919",
-  sales: "Iwan Setiawan",
+  sales: "Sales 1",
   street: "Kp. Babakan, Cililin",
   region: "Kabupaten Bandung Barat, Jawa Barat",
 };
@@ -11,7 +11,7 @@ export const footerContacts = {
   email: "adm@bjbroiler.com",
   sales: [
     { name: company.sales, phone: company.phone, display: company.display },
-    { name: "Awit", phone: "6281321050520", display: "0813-2105-0520" },
+    { name: "Sales 2", phone: "6281321050520", display: "0813-2105-0520" },
   ],
 };
 export const url = "https://" + company.domain;
