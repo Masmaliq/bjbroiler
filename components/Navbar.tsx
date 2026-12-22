@@ -1,5 +1,13 @@
 "use client";
-import { Menu, X, House, Building2, Package, Handshake, Phone } from "lucide-react";
+import {
+  Menu,
+  X,
+  House,
+  Building2,
+  Package,
+  Handshake,
+  Phone,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Brand from "./Brand";
@@ -177,13 +185,20 @@ export default function Navbar({ catalog = false }: { catalog?: boolean }) {
               }
               aria-current={id === active ? "location" : undefined}
             >
-              <Icon size={18} strokeWidth={1.75} color="currentColor" aria-hidden="true" />
+              <Icon
+                size={18}
+                strokeWidth={1.75}
+                color="currentColor"
+                aria-hidden="true"
+              />
               {label}
             </a>
           ))}
         </nav>
         <a
           className="btn contact"
+          data-sales-selector=""
+          aria-haspopup="dialog"
           href={whatsapp()}
           target="_blank"
           rel="noopener"

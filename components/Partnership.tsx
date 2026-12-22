@@ -13,6 +13,8 @@ export default function Partnership() {
         className="btn"
         target="_blank"
         rel="noopener"
+        data-sales-selector=""
+        aria-haspopup="dialog"
         href={whatsapp("partner")}
       >
         Ajukan Kerja Sama <ArrowRight size={18} />

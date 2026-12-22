@@ -55,6 +55,8 @@ export default function ProductsPage() {
                   <a
                     target="_blank"
                     rel="noopener"
+                    data-sales-selector=""
+                    aria-haspopup="dialog"
                     href={whatsapp(product.name)}
                     aria-label={action + " untuk " + product.name}
                   >

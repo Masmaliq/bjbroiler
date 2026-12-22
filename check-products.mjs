@@ -25,7 +25,7 @@ try {
     "https://bjbroiler.com/products",
   );
   const contacts = await page
-    .locator('a[href^="https://wa.me/"]')
+    .locator('a[data-sales-selector],footer a[href^="https://wa.me/"]')
     .evaluateAll((ls) => ls.map((a) => a.href));
   assert.equal(contacts.length, 19);
   assert.deepEqual(contacts.slice(-3, -1), [
@@ -58,6 +58,28 @@ try {
       "Halo, saya mau tanya harga " + name + ".",
     );
     assert.equal(action, i === 14 ? "Hubungi Sales" : "Tanya Harga");
+  }
+  for (const trigger of await page.locator("a[data-sales-selector]").all()) {
+    const message = new URL(
+      await trigger.getAttribute("href"),
+    ).searchParams.get("text");
+    await trigger.click();
+    const dialog = page.locator("dialog[open]");
+    await dialog.waitFor();
+    const options = await dialog
+      .locator("a.sales-option")
+      .evaluateAll((items) =>
+        items.map((a) => [
+          new URL(a.href).pathname,
+          new URL(a.href).searchParams.get("text"),
+        ]),
+      );
+    assert.deepEqual(options, [
+      ["/6283850964919", message],
+      ["/6281321050520", message],
+    ]);
+    await dialog.getByRole("button", { name: "Tutup pilihan sales" }).click();
+    await dialog.waitFor({ state: "hidden" });
   }
   for (const width of [1440, 1280, 1024, 900, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 850 });

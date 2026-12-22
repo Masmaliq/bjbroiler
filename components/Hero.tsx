@@ -18,7 +18,14 @@ export default function Hero() {
           kebutuhan usaha Anda.
         </p>
         <div className="flex gap-4">
-          <a className="btn" href={whatsapp()} target="_blank" rel="noopener">
+          <a
+            className="btn"
+            data-sales-selector=""
+            aria-haspopup="dialog"
+            href={whatsapp()}
+            target="_blank"
+            rel="noopener"
+          >
             Pesan Sekarang <ArrowRight size={19} />
           </a>
           <a className="btn outline-btn" href="#kerja-sama">

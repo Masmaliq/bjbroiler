@@ -35,11 +35,12 @@ try {
           circle.right <= innerWidth,
         cols("#supply-chain li"),
         cols("#cara-pemesanan li"),
-        document.querySelectorAll("nav svg,iframe,details,main aside").length,
+        document.querySelectorAll("iframe,details,main aside").length,
         document.querySelectorAll(
           "#supply-chain + #cara-pemesanan + #kerja-sama",
         ).length,
         document.querySelectorAll("header .contact svg").length,
+        document.querySelectorAll("nav svg").length,
       ];
     });
     assert.deepEqual(layout, [
@@ -49,6 +50,7 @@ try {
       0,
       1,
       1,
+      5,
     ]);
     assert.equal(
       await page.locator("#supply-chain .label").textContent(),
@@ -101,7 +103,7 @@ try {
     }
   }
   const links = await page
-    .locator('a[href*="wa.me/"][href*="?text="]')
+    .locator("a[data-sales-selector]")
     .evaluateAll((items) => items.map((a) => a.href));
   assert.equal(links.length, 7);
   assert.deepEqual(
@@ -128,8 +130,30 @@ try {
               : "saya ingin mendapatkan informasi mengenai produk ayam yang tersedia."),
     );
   }
+  for (const trigger of await page.locator("a[data-sales-selector]").all()) {
+    const message = new URL(
+      await trigger.getAttribute("href"),
+    ).searchParams.get("text");
+    await trigger.click();
+    const dialog = page.locator("dialog[open]");
+    await dialog.waitFor();
+    const options = await dialog
+      .locator("a.sales-option")
+      .evaluateAll((items) =>
+        items.map((a) => [
+          new URL(a.href).pathname,
+          new URL(a.href).searchParams.get("text"),
+        ]),
+      );
+    assert.deepEqual(options, [
+      ["/6283850964919", message],
+      ["/6281321050520", message],
+    ]);
+    await page.keyboard.press("Escape");
+    await dialog.waitFor({ state: "hidden" });
+  }
   assert.deepEqual(errors, []);
-  console.log("9 WhatsApp links and email OK");
+  console.log("7 sales selectors, direct footer links and email OK");
 } finally {
   await browser.close();
 }

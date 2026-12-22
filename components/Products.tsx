@@ -24,6 +24,8 @@ export default function Products() {
               className="flex items-center gap-2"
               target="_blank"
               rel="noopener"
+              data-sales-selector=""
+              aria-haspopup="dialog"
               href={whatsapp(p.name)}
               aria-label={"Tanya Harga " + p.name}
             >
