@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 const browser = await chromium.launch({ channel: "chrome" });
 try {
   const page = await browser.newPage({ reducedMotion: "reduce" });
-  const root = "http://127.0.0.1:3001";
+  const root = process.env.BJB_URL || "http://127.0.0.1:3001";
   const errors = [];
   page.on("pageerror", (err) => errors.push(err.message));
   await page.goto(root, { waitUntil: "domcontentloaded" });
@@ -24,6 +24,22 @@ try {
     await page.locator("link[rel=canonical]").getAttribute("href"),
     "https://bjbroiler.com/products",
   );
+  const contacts = await page
+    .locator('a[href^="https://wa.me/"]')
+    .evaluateAll((ls) => ls.map((a) => a.href));
+  assert.equal(contacts.length, 19);
+  assert.deepEqual(contacts.slice(-3, -1), [
+    "https://wa.me/6283850964919",
+    "https://wa.me/6281321050520",
+  ]);
+  for (const i of [0, 18])
+    assert.equal(
+      contacts[i],
+      "https://wa.me/6283850964919?text=" +
+        encodeURIComponent(
+          "Halo Berkah Jaya Broiler, saya ingin mendapatkan informasi mengenai produk ayam yang tersedia.",
+        ),
+    );
   const items = await page
     .locator("article")
     .evaluateAll((cards) =>
@@ -37,10 +53,13 @@ try {
   for (const [i, [name, href, action]] of items.entries()) {
     const u = new URL(href);
     assert.equal(u.origin + u.pathname, "https://wa.me/6283850964919");
-    assert.ok(u.searchParams.get("text").includes(name));
+    assert.equal(
+      u.searchParams.get("text"),
+      "Halo, saya mau tanya harga " + name + ".",
+    );
     assert.equal(action, i === 14 ? "Hubungi Sales" : "Tanya Harga");
   }
-  for (const width of [1440, 1024, 900, 768, 390, 320]) {
+  for (const width of [1440, 1280, 1024, 900, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 850 });
     const info = await page.evaluate(() => [
       document.documentElement.scrollWidth,
@@ -60,6 +79,25 @@ try {
         fullPage: true,
       });
   }
+  await page.click("#toggle");
+  await page.click('nav a[href="#kontak"]');
+  await page.waitForFunction(
+    () =>
+      document.querySelector("footer").getBoundingClientRect().top <
+      innerHeight,
+  );
+  assert.equal(page.url(), root + "/products");
+  await page.click("#toggle");
+  await page.click('nav a[href="/#tentang"]');
+  await page.waitForURL(root + "/");
+  await page.waitForFunction(
+    () =>
+      Math.abs(
+        document.querySelector("#tentang").getBoundingClientRect().top - 70,
+      ) < 3,
+  );
+  await page.click('#produk a[href="/products"]');
+  await page.waitForSelector("article h2");
   await page.click("#toggle");
   await page.click('nav a[href="/#home"]');
   await page.waitForSelector("#home");

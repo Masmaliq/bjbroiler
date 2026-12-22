@@ -29,24 +29,21 @@ export const products = [
       "Ayam karkas segar dan ayam gebrus untuk berbagai kebutuhan usaha.",
   },
   {
-    name: "Produk Olahan",
+    name: "Fillet & Parting",
     image: "olahan",
     description:
-      "Fillet, parting, dan berbagai potongan ayam sesuai kebutuhan pelanggan.",
+      "Fillet dada, fillet paha, dan ayam potong sesuai porsi yang dibutuhkan.",
   },
 ];
 export function whatsapp(topic?: string) {
   const message =
     topic === "partner"
-      ? "saya tertarik untuk menjalin kerja sama bisnis. Mohon informasi lebih lanjut."
+      ? "Halo Berkah Jaya Broiler, saya tertarik untuk menjalin kerja sama bisnis. Mohon informasi lebih lanjut."
       : topic
-        ? "saya ingin mengetahui harga dan ketersediaan " + topic + "."
-        : "saya ingin mendapatkan informasi mengenai produk ayam yang tersedia.";
+        ? "Halo, saya mau tanya harga " + topic + "."
+        : "Halo Berkah Jaya Broiler, saya ingin mendapatkan informasi mengenai produk ayam yang tersedia.";
   return (
-    "https://wa.me/" +
-    company.phone +
-    "?text=" +
-    encodeURIComponent("Halo " + company.name + ", " + message)
+    "https://wa.me/" + company.phone + "?text=" + encodeURIComponent(message)
   );
 }
 
@@ -144,7 +141,21 @@ export const catalog = [
     english: "Other Chicken Products",
     image: "products/lainnya",
     description:
-      "Berbagai bagian dan olahan ayam lainnya sesuai kebutuhan usaha Anda.",
+      "Berbagai bagian dan potongan ayam lainnya sesuai kebutuhan usaha Anda.",
     cta: "Hubungi Sales",
   },
 ];
+
+// Populate only after confirmation. Use a Google Maps embed URL, not a share link.
+export const businessInfo = {
+  delivery: {
+    "Area Pengiriman": "",
+    "Minimum Pemesanan": "",
+    "Kapasitas Pasokan": "",
+    "Jadwal Pengiriman": "",
+  },
+  credentials: { "Sertifikasi Halal": "", NKV: "", NIB: "" },
+  testimonials: [] as { customer: string; quote: string }[],
+  faq: [] as { question: string; answer: string }[],
+  mapsEmbedUrl: "",
+};

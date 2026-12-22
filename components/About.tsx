@@ -15,9 +15,8 @@ export default function About() {
           <p className="label">Tentang Kami</p>
           <h2>Mitra Terpercaya Penyedia Ayam Broiler</h2>
           <p className="copy">
-            Berkah Jaya Broiler hadir sebagai mitra penyedia dan distribusi ayam
-            hidup, ayam potong, serta berbagai produk olahan ayam untuk memenuhi
-            kebutuhan pasar, rumah potong, restoran, katering, dan industri
+            Berkah Jaya Broiler memasok ayam hidup, ayam potong, fillet, dan
+            parting untuk pasar, rumah potong, restoran, katering, dan industri
             pengolahan.
           </p>
           <p className="copy">

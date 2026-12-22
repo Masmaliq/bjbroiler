@@ -23,9 +23,7 @@ export default function SupplyChain() {
       className={`reveal text-center ${styles.section}`}
     >
       <div className="wrap">
-        <p lang="en" className="label justify-center">
-          Our Supply Chain
-        </p>
+        <p className="label justify-center">Alur Pasokan</p>
         <h2 id="supply-heading">Dari Peternakan hingga Pelanggan</h2>
         <p className="copy">
           Rantai pasokan yang terintegrasi untuk mendukung kebutuhan bisnis
@@ -46,9 +44,10 @@ export default function SupplyChain() {
                       <dd>Distribusi langsung.</dd>
                     </div>
                     <div>
-                      <dt>Ayam potong dan olahan</dt>
+                      <dt>Ayam potong, fillet, dan parting</dt>
                       <dd>
-                        Pemotongan, pengolahan, pengemasan, dan distribusi.
+                        Setelah pemotongan, ayam disiapkan sebagai karkas,
+                        fillet, atau parting, lalu dikemas dan didistribusikan.
                       </dd>
                     </div>
                   </dl>

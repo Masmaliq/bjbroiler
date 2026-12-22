@@ -10,7 +10,7 @@ import styles from "./products.module.css";
 
 const title = "Produk Ayam Broiler | Berkah Jaya Broiler";
 const description =
-  "Jelajahi pilihan ayam hidup, karkas, gebrus, parting, fillet, dan bagian ayam lainnya. Hubungi Iwan Setiawan untuk harga dan ketersediaan.";
+  "Jelajahi pilihan ayam hidup, ayam potong, fillet, parting, dan bagian ayam lainnya. Hubungi Iwan Setiawan untuk harga dan ketersediaan.";
 const canonical = url + "/products";
 export const metadata: Metadata = {
   title,

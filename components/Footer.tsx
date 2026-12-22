@@ -1,4 +1,4 @@
-import { company as c, footerContacts } from "../config";
+import { company as c, footerContacts, businessInfo } from "../config";
 import Brand from "./Brand";
 export default function Footer() {
   return (
@@ -43,6 +43,14 @@ export default function Footer() {
           <a href={`mailto:${footerContacts.email}`}>{footerContacts.email}</a>
         </div>
       </div>
+      {businessInfo.mapsEmbedUrl && (
+        <iframe
+          title="Lokasi Berkah Jaya Broiler"
+          loading="lazy"
+          className="mt-8 w-full h-72 rounded-xl"
+          src={businessInfo.mapsEmbedUrl}
+        />
+      )}
       <small className="block border-t border-neutral-200 mt-8 md:mt-12 py-7 pr-14">
         © 2026 {c.name}. All Rights Reserved.
       </small>

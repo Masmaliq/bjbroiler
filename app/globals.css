@@ -36,7 +36,7 @@ footer .brand img {
 }
 nav {
   display: flex;
-  gap: clamp(20px, 3vw - 10px, 36px);
+  gap: clamp(26px, 3vw, 44px);
   font-weight: 550;
   font-size: 15px;
 }

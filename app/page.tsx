@@ -1,3 +1,8 @@
+import {
+  DeliveryStrip,
+  Ordering,
+  OptionalSections,
+} from "../components/BusinessInfo";
 import PageMotion from "../components/PageMotion";
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
@@ -13,9 +18,12 @@ export default function Page() {
       <Navbar />
       <main>
         <Hero />
+        <DeliveryStrip />
         <About />
         <Products />
         <SupplyChain />
+        <Ordering />
+        <OptionalSections />
         <Partnership />
       </main>
       <PageMotion />

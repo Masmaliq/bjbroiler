@@ -14,8 +14,8 @@ export default function Hero() {
           <span>&amp; Terpercaya</span>
         </h1>
         <p className="copy">
-          Menyediakan ayam hidup, ayam potong, dan berbagai produk olahan ayam
-          untuk kebutuhan usaha Anda.
+          Menyediakan ayam hidup, ayam potong, fillet, dan parting untuk
+          kebutuhan usaha Anda.
         </p>
         <div className="flex gap-4">
           <a className="btn" href={whatsapp()} target="_blank" rel="noopener">

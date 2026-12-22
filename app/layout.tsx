@@ -3,9 +3,9 @@ import "@fontsource-variable/inter/index.css";
 import "@fontsource-variable/plus-jakarta-sans/index.css";
 import "./globals.css";
 import { url, company } from "../config";
-const title = "Berkah Jaya Broiler | Supplier Ayam Hidup, Potong & Olahan";
+const title = "Berkah Jaya Broiler | Ayam Hidup, Ayam Potong, Fillet & Parting";
 const description =
-  "Berkah Jaya Broiler merupakan supplier ayam hidup, ayam potong, dan produk olahan ayam untuk kebutuhan bisnis di Bandung Barat dan sekitarnya.";
+  "Berkah Jaya Broiler merupakan supplier ayam hidup, ayam potong, fillet, dan parting untuk kebutuhan bisnis di Bandung Barat dan sekitarnya.";
 export const metadata: Metadata = {
   metadataBase: new URL(url),
   title,

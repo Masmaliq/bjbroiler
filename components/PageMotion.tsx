@@ -9,6 +9,7 @@ const targets = [
   ".reveal .btn",
   "#kerja-sama p:not(.label)",
   "#supply-chain li",
+  "#cara-pemesanan li",
   "main article",
 ].join(", ");
 
