@@ -20,17 +20,17 @@ const links = [
   ["kerja-sama", "Kerja Sama", Handshake],
   ["kontak", "Kontak", Phone],
 ] as const;
-export default function Navbar({ catalog = false }: { catalog?: boolean }) {
+export default function Navbar({ catalog = false, aboutPage = false }: { catalog?: boolean; aboutPage?: boolean }) {
   const router = useRouter();
   const [open, set] = useState(false),
-    [active, select] = useState(catalog ? "produk" : "home");
+    [active, select] = useState(catalog ? "produk" : aboutPage ? "tentang" : "home");
   useEffect(() => {
     const pendingKey = "bjb:section";
     let destination: string | null = null;
     let frame = 0;
 
     function track() {
-      if (catalog) return;
+      if (catalog || aboutPage) return;
       const id = links
         .filter(
           ([key]) =>
@@ -112,7 +112,7 @@ export default function Navbar({ catalog = false }: { catalog?: boolean }) {
 
     function restoreTarget() {
       let id = location.hash.slice(1);
-      if (!catalog) {
+      if (!catalog && !aboutPage) {
         try {
           id ||= sessionStorage.getItem(pendingKey) || "";
           sessionStorage.removeItem(pendingKey);
@@ -145,7 +145,7 @@ export default function Navbar({ catalog = false }: { catalog?: boolean }) {
       window.removeEventListener("wheel", clearDestination);
       window.removeEventListener("touchstart", clearDestination);
     };
-  }, [catalog, router]);
+  }, [catalog, aboutPage, router]);
   return (
     <header
       onKeyDown={(e) => {
@@ -179,9 +179,11 @@ export default function Navbar({ catalog = false }: { catalog?: boolean }) {
               href={
                 id === "produk"
                   ? "/products"
-                  : catalog && id !== "kontak"
-                    ? "/#" + id
-                    : "#" + id
+                  : aboutPage && id === "tentang"
+                    ? "/about"
+                    : (catalog || aboutPage) && id !== "kontak"
+                      ? "/#" + id
+                      : "#" + id
               }
               aria-current={id === active ? "location" : undefined}
             >
