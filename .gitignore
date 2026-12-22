@@ -1,0 +1,22 @@
+node_modules/
+.next/
+out/
+.vercel/
+.env*
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# Local credentials and private keys
+.npmrc
+.netrc
+.credentials*
+credentials*.json
+secrets*.json
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+*.log

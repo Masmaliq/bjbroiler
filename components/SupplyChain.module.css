@@ -1,0 +1,161 @@
+.section {
+  background: #fafaf8;
+  --line: #d9c3c7;
+}
+.flow {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  --diameter: 76px;
+}
+.flow li {
+  position: relative;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: var(--diameter);
+  height: var(--diameter);
+  margin: auto;
+  background: white;
+  color: var(--wine);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+.flow li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--diameter) / 2);
+  left: calc(50% + var(--diameter) / 2);
+  width: calc(100% - var(--diameter));
+  height: 1px;
+  background: var(--line);
+}
+.flow h3 {
+  font-size: clamp(15px, 1.3vw, 19px);
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  margin: 18px 4px 0;
+  text-wrap: balance;
+}
+.routes {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(640px, 340%);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  padding-top: 44px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #55585c;
+}
+.routes::before,
+.routes::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  height: 15px;
+  border-left: 1px solid var(--line);
+}
+.routes::after {
+  left: 25%;
+  top: 25px;
+  width: 50%;
+  height: 12px;
+  border-top: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  border-radius: 6px 6px 0 0;
+}
+.routes dt {
+  color: var(--wine);
+  font-weight: 650;
+  margin-bottom: 3px;
+}
+.routes dd {
+  text-wrap: balance;
+}
+@media (max-width: 960px) {
+  .flow {
+    --diameter: 54px;
+    grid-template-columns: 1fr;
+    text-align: left;
+    max-width: 450px;
+    margin: 40px auto 0;
+    gap: 28px;
+  }
+  .flow li {
+    display: grid;
+    grid-template-columns: var(--diameter) 1fr;
+    gap: 16px;
+  }
+  .icon {
+    margin: 0;
+  }
+  .icon svg {
+    width: 26px;
+  }
+  .flow h3 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    min-height: var(--diameter);
+    font-size: 17px;
+  }
+  .flow li:not(:last-child)::after {
+    left: calc(var(--diameter) / 2);
+    top: var(--diameter);
+    width: 1px;
+    height: calc(100% - var(--diameter) + 28px);
+  }
+  .routes {
+    position: static;
+    transform: none;
+    width: auto;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 4px 0 4px 15px;
+    border-left: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .routes::before,
+  .routes::after {
+    display: none;
+  }
+  .routes dd {
+    text-wrap: wrap;
+  }
+}
+@keyframes connect {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+@keyframes connectDown {
+  from {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flow li:global(.motion-enter):not(:last-child)::after {
+    transform-origin: top left;
+    animation: connect 650ms var(--motion-ease) calc(var(--delay, 0ms) + 100ms)
+      backwards;
+  }
+  @media (max-width: 960px) {
+    .flow li:global(.motion-enter):not(:last-child)::after {
+      animation-name: connectDown;
+    }
+  }
+}
