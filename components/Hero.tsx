@@ -13,6 +13,9 @@ export default function Hero() {
           <br />
           <span>&amp; Terpercaya</span>
         </h1>
+        <p className="mt-4 text-base font-semibold text-[var(--wine)] sm:text-lg">
+          Berkarya, Menebar Berkah.
+        </p>
         <p className="copy">
           Menyediakan ayam hidup, ayam potong, fillet, dan parting untuk
           kebutuhan usaha Anda.
