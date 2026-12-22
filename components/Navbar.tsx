@@ -1,16 +1,16 @@
 "use client";
-import { Menu, X } from "lucide-react";
+import { Menu, X, House, Building2, Package, Handshake, Phone } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Brand from "./Brand";
 import { whatsapp } from "../config";
 import { WhatsAppIcon } from "./WhatsAppButton";
 const links = [
-  ["home", "Home"],
-  ["tentang", "Tentang Kami"],
-  ["produk", "Produk"],
-  ["kerja-sama", "Kerja Sama"],
-  ["kontak", "Kontak"],
+  ["home", "Home", House],
+  ["tentang", "Tentang Kami", Building2],
+  ["produk", "Produk", Package],
+  ["kerja-sama", "Kerja Sama", Handshake],
+  ["kontak", "Kontak", Phone],
 ] as const;
 export default function Navbar({ catalog = false }: { catalog?: boolean }) {
   const router = useRouter();
@@ -164,9 +164,10 @@ export default function Navbar({ catalog = false }: { catalog?: boolean }) {
           {open ? <X /> : <Menu />}
         </button>
         <nav id="menu" className={open ? "open" : ""}>
-          {links.map(([id, label]) => (
+          {links.map(([id, label, Icon]) => (
             <a
               key={id}
+              className="flex items-center gap-2"
               href={
                 id === "produk"
                   ? "/products"
@@ -176,6 +177,7 @@ export default function Navbar({ catalog = false }: { catalog?: boolean }) {
               }
               aria-current={id === active ? "location" : undefined}
             >
+              <Icon size={18} strokeWidth={1.75} color="currentColor" aria-hidden="true" />
               {label}
             </a>
           ))}
