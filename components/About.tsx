@@ -5,7 +5,7 @@ export default function About() {
       <div className="wrap split">
         <div className="photo">
           <Image
-            src="/images/tentang.webp"
+            src="/images/tentang-iwan.webp"
             alt="Ilustrasi peternak memeriksa ayam broiler"
             fill
             sizes="(max-width:760px) 90vw, 45vw"
