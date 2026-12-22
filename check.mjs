@@ -110,12 +110,10 @@ try {
     await page
       .locator('footer a[href^="https://wa.me/"],footer a[href^="mailto:"]')
       .evaluateAll((items) => items.map((a) => a.href)),
-    [
-      "https://wa.me/6283850964919",
-      "https://wa.me/6281321050520",
-      "mailto:adm@bjbroiler.com",
-    ],
+    ["mailto:adm@bjbroiler.com"],
   );
+  assert.equal(await page.locator("footer").getByText("Berkarya, Menebar Berkah.", { exact: true }).count(), 1);
+  assert.equal(await page.locator("footer").getByText("Sales", { exact: true }).count(), 0);
   for (const [i, link] of links.entries()) {
     const u = new URL(link);
     assert.equal(u.origin + u.pathname, "https://wa.me/6283850964919");
@@ -153,7 +151,7 @@ try {
     await dialog.waitFor({ state: "hidden" });
   }
   assert.deepEqual(errors, []);
-  console.log("7 sales selectors, direct footer links and email OK");
+  console.log("7 sales selectors, footer tagline and email OK");
 } finally {
   await browser.close();
 }

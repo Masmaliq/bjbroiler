@@ -27,12 +27,10 @@ try {
   const contacts = await page
     .locator('a[data-sales-selector],footer a[href^="https://wa.me/"]')
     .evaluateAll((ls) => ls.map((a) => a.href));
-  assert.equal(contacts.length, 19);
-  assert.deepEqual(contacts.slice(-3, -1), [
-    "https://wa.me/6283850964919",
-    "https://wa.me/6281321050520",
-  ]);
-  for (const i of [0, 18])
+  assert.equal(contacts.length, 17);
+  assert.equal(await page.locator('footer a[href^="https://wa.me/"]').count(), 0);
+  assert.equal(await page.locator("footer").getByText("Berkarya, Menebar Berkah.", { exact: true }).count(), 1);
+  for (const i of [0, 16])
     assert.equal(
       contacts[i],
       "https://wa.me/6283850964919?text=" +

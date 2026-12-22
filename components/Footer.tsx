@@ -4,7 +4,12 @@ export default function Footer() {
   return (
     <footer className="wrap" id="kontak">
       <div className="flex flex-wrap items-start justify-between gap-8">
-        <Brand />
+        <div className="flex flex-col items-start gap-3">
+          <Brand />
+          <p className="text-sm font-semibold text-[var(--wine)]">
+            Berkarya, Menebar Berkah.
+          </p>
+        </div>
         <div>
           <strong>Alamat</strong>
           <a
@@ -19,24 +24,6 @@ export default function Footer() {
             <br />
             {c.region}
           </a>
-        </div>
-        <div>
-          <strong>Sales</strong>
-          <div className="flex flex-col gap-5">
-            {footerContacts.sales.map(({ name, phone, display }) => (
-              <a
-                key={phone}
-                href={`https://wa.me/${phone}`}
-                target="_blank"
-                rel="noopener"
-                aria-label={`WhatsApp ${name} ${display}`}
-              >
-                {name}
-                <br />
-                {display}
-              </a>
-            ))}
-          </div>
         </div>
         <div>
           <strong>Email</strong>
