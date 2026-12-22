@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 export default function About() {
   return (
@@ -26,9 +25,9 @@ export default function About() {
             profesional, dan kesinambungan pasokan untuk mendukung kebutuhan
             bisnis Anda.
           </p>
-          <Link href="/about" className="btn outline-btn mt-6">
+          <a href="/about" className="btn outline-btn mt-6">
             Selengkapnya <ArrowRight size={18} aria-hidden="true" />
-          </Link>
+          </a>
         </div>
       </div>
     </section>
