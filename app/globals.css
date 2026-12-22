@@ -1,8 +1,8 @@
 @import "tailwindcss";
 :root {
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --wine: #800020;
-  --gold: #eab308;
+  --wine: #601B34;
+  --gold: #D4AF37;
   --heading: "Plus Jakarta Sans Variable", sans-serif;
 }
 html {
@@ -89,7 +89,7 @@ nav [aria-current]:after {
   font-size: 14px;
 }
 .btn:hover {
-  background: #600b18;
+  background: #481226;
   transform: translateY(-2px);
 }
 .outline-btn,
@@ -99,7 +99,7 @@ nav [aria-current]:after {
 }
 .outline-btn:hover,
 #kerja-sama .btn:hover {
-  background: #fff4f6;
+  background: #f7eff3;
 }
 section {
   padding-block: clamp(80px, 7.2vw, 112px);
@@ -195,7 +195,7 @@ h3 {
   box-shadow: 0 8px 24px #38241117;
 }
 #tentang {
-  background: #fafaf8;
+  background: #F8F7F4;
 }
 #tentang .photo {
   min-height: 340px;
@@ -224,7 +224,7 @@ article a:hover {
   padding-inline: 6%;
 }
 #kerja-sama .label {
-  color: #ffdb74;
+  color: #F5E6BA;
 }
 footer {
   padding-top: 72px;
@@ -252,7 +252,7 @@ footer strong {
   box-shadow: 0 4px 14px #0002;
 }
 .floating:hover {
-  background: #600b18;
+  background: #481226;
 }
 @media (max-width: 1000px) {
   #toggle {
@@ -517,7 +517,7 @@ article a svg {
 }
 .sales-option:hover {
   border-color: var(--wine);
-  background: #fff8fa;
+  background: #faf4f7;
 }
 .sales-option:focus-visible,
 .sales-close:focus-visible,
